@@ -1,9 +1,44 @@
 # Head First Design Patterns — Practice Repo
 
-My hands-on code examples, practice projects, and revision notes while studying *Head First Design Patterns*.
+My Java examples, practice projects, and revision notes for *Head First Design Patterns*. This repository currently covers Chapter 1.
 
-## Chapters
-- [Chapter 1: Strategy Pattern](./chapter-01-strategy-pattern/NOTES.md)
+## Chapter 1: Strategy Pattern
+
+**Same job, different way.** The Strategy pattern lets an object change how it does something without changing the code that uses it.
+
+Start with the [chapter notes](./chapter-01-strategy-pattern/NOTES.md), which explain [the three design principles](./chapter-01-strategy-pattern/NOTES.md#oo-design-principles) with short Java examples:
+
+1. **Separate what varies:** Put the behavior that changes in its own class.
+2. **Program to an interface:** Use a shared interface instead of depending on one specific class.
+3. **Favor composition over inheritance:** Give the object a behavior it can use or swap, rather than inheriting that behavior.
+
+| Study order | Example | What it shows |
+| --- | --- | --- |
+| 1 | [Duck simulator](./chapter-01-strategy-pattern/book-example/DuckSimulator.java) | The same toy duck goes from staying grounded to flying with a rocket. |
+| 2 | [Shipping calculator](./chapter-01-strategy-pattern/practice-example/ShippingCalculator.java) | The same checkout switches between flat-rate and per-item shipping. |
+| 3 | [Trip planner](./chapter-01-strategy-pattern/practice-example/TripPlanner.java) | All three principles together: one trip, three travel modes. |
+
+### Run Chapter 1
+
+With JDK 17 installed, run these from the repository root. No build tool or external dependencies are needed.
+
+```sh
+java chapter-01-strategy-pattern/book-example/DuckSimulator.java
+java chapter-01-strategy-pattern/practice-example/ShippingCalculator.java
+java chapter-01-strategy-pattern/practice-example/TripPlanner.java
+```
+
+### Folder Structure
+
+```text
+chapter-01-strategy-pattern/
+├── NOTES.md
+├── book-example/
+│   └── DuckSimulator.java
+└── practice-example/
+    ├── ShippingCalculator.java
+    └── TripPlanner.java
+```
 
 ---
 
@@ -15,26 +50,27 @@ Copy and fill this in whenever starting a new chapter:
 I am studying *Head First Design Patterns* and maintaining a GitHub practice repository where each chapter gets its own folder.
 
 Current Topic: Chapter [NUMBER] - [PATTERN NAME] (e.g., Chapter 1 - Strategy Pattern)
-Programming Language: [LANGUAGE, e.g., Python / Java]
+Programming Language: [LANGUAGE, e.g., Java]
 
 Please guide me through this chapter in the following exact step-by-step structure:
 
 1. Simple Explanation & Core Problem
    - Explain what problem this pattern solves in easy, everyday language with a real-world analogy.
-   - List the OO Design Principles introduced in this chapter.
+   - Explain each OO design principle introduced in this chapter with a short code example.
 
 2. Folder Structure
    - Show the exact folder and file structure to create inside `chapter-[NUMBER]-[pattern-name]/`.
 
 3. Step-by-Step Code Implementation
-   - Part A (Book Example): Give clean, well-commented code for the book's main example so I can run it.
-   - Part B (My Practice Example): Give a fresh, real-world mini-project (different from the book) with a brief problem statement first, then the full solution code so I can practice.
+   - Part A (Book Example): Write a simple, runnable example based on the chapter's main scenario.
+   - Part B (My Practice Example): Give a different real-world problem and a complete runnable solution that shows how the chapter's principles work together.
 
 4. Revision Documentation (`NOTES.md`)
    - Provide a ready-to-paste `NOTES.md` file for my repo that includes:
      - Formal definition of the pattern
-     - Design principles learned
+     - Design principles learned, with a Java snippet or a reference to runnable code for each
      - "When to use" vs. "When NOT to use"
      - Quick 3-bullet interview/revision summary
 
 Keep the explanations beginner-friendly, clear, and practical.
+```
