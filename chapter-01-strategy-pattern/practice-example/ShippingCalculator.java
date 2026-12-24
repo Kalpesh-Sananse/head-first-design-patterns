@@ -1,47 +1,57 @@
-import java.util.Objects;
-
 public class ShippingCalculator {
     public static void main(String[] args) {
-        int itemCount = 3;
+        int items = 3;
+
         Checkout checkout = new Checkout(new FlatRate());
-        System.out.println("Flat-rate shipping: " + checkout.shippingCents(itemCount) + " cents");
+        System.out.println("Flat rate: ₹" + checkout.getShippingCost(items)); // ₹50
 
+        // Swap strategy at runtime
         checkout.setShippingRate(new PerItemRate());
-        System.out.println("Per-item shipping: " + checkout.shippingCents(itemCount) + " cents");
+        System.out.println("Per item: ₹" + checkout.getShippingCost(items));  // ₹60
+
+        // Easy to add new strategies without touching Checkout!
+        checkout.setShippingRate(new FreeShipping());
+        System.out.println("Prime member: ₹" + checkout.getShippingCost(items)); // ₹0
+    }
+}
+
+// Principle 2: Program to an interface
+interface ShippingRate {
+    int calculate(int itemCount);
+}
+
+// Principle 1: Encapsulate what varies
+class FlatRate implements ShippingRate {
+    public int calculate(int itemCount) {
+        return 50; // Fixed ₹50 regardless of items
+    }
+}
+
+class PerItemRate implements ShippingRate {
+    public int calculate(int itemCount) {
+        return 20 * itemCount; // ₹20 per item
+    }
+}
+
+class FreeShipping implements ShippingRate {
+    public int calculate(int itemCount) {
+        return 0;
+    }
+}
+
+// Principle 3: Favor composition (Checkout HAS-A ShippingRate)
+class Checkout {
+    ShippingRate rate;
+
+    Checkout(ShippingRate rate) {
+        this.rate = rate;
     }
 
-    interface ShippingRate {
-        long costInCents(int itemCount);
+    void setShippingRate(ShippingRate rate) {
+        this.rate = rate;
     }
 
-    static final class FlatRate implements ShippingRate {
-        public long costInCents(int itemCount) {
-            return 500;
-        }
-    }
-
-    static final class PerItemRate implements ShippingRate {
-        public long costInCents(int itemCount) {
-            return 150L * itemCount;
-        }
-    }
-
-    static final class Checkout {
-        private ShippingRate rate;
-
-        Checkout(ShippingRate rate) {
-            setShippingRate(rate);
-        }
-
-        void setShippingRate(ShippingRate rate) {
-            this.rate = Objects.requireNonNull(rate, "rate");
-        }
-
-        long shippingCents(int itemCount) {
-            if (itemCount <= 0) {
-                throw new IllegalArgumentException("Shipping requires at least one item");
-            }
-            return rate.costInCents(itemCount);
-        }
+    int getShippingCost(int itemCount) {
+        return rate.calculate(itemCount);
     }
 }
