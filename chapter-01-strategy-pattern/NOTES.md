@@ -147,3 +147,12 @@ Run the examples with JDK 17 using the [README commands](../README.md#run-chapte
 3. **Swap** the strategy: `goToWork` can use either one.
 
 **Quick recall:** If you add a `Bus` strategy, does `goToWork` need to change? No. `Bus` just needs to implement `Travel`.
+
+### Strategy vs. Observer
+
+| Pattern | Question to ask | Example |
+| --- | --- | --- |
+| Strategy | **How should I do this job?** | Choose walking, cycling, or a bus to estimate one trip. |
+| Observer | **Who needs to know this changed?** | Send a new weather reading to every subscribed display or alert. |
+
+**Memory trick:** Strategy **chooses a behavior**. Observer **notifies subscribers**. See [Chapter 2: Observer Pattern](../chapter-02-observer-pattern/NOTES.md) for the weather station example.
