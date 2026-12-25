@@ -1,6 +1,6 @@
 # Head First Design Patterns — Practice Repo
 
-My Java examples, practice projects, and revision notes for *Head First Design Patterns*. This repository currently covers Chapter 1.
+My Java examples, practice projects, and revision notes for *Head First Design Patterns*. This repository currently covers Chapters 1 and 2.
 
 ## Chapter 1: Strategy Pattern
 
@@ -38,6 +38,26 @@ chapter-01-strategy-pattern/
 └── practice-example/
     ├── ShippingCalculator.java
     └── TripPlanner.java
+```
+
+## Chapter 2: Observer Pattern
+
+**One change, many updates.** A publisher notifies its subscribers when something changes.
+
+Start with the [chapter notes](./chapter-02-observer-pattern/NOTES.md) for loose coupling, or read the [Strategy vs. Observer comparison](./chapter-01-strategy-pattern/NOTES.md#strategy-vs-observer).
+
+| Study order | Example | What it shows |
+| --- | --- | --- |
+| 1 | [Weather station](./chapter-02-observer-pattern/book-example/WeatherStation.java) | One reading goes to a display and a heat alert. |
+| 2 | [Library newsletter](./chapter-02-observer-pattern/practice-example/NewsletterDemo.java) | Readers receive new issues until they unsubscribe. |
+
+### Run Chapter 2
+
+From the repository root with JDK 17:
+
+```sh
+java chapter-02-observer-pattern/book-example/WeatherStation.java
+java chapter-02-observer-pattern/practice-example/NewsletterDemo.java
 ```
 
 ---
