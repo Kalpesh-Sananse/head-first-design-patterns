@@ -1,6 +1,6 @@
 # Head First Design Patterns — Practice Repo
 
-My Java examples, practice projects, and revision notes for *Head First Design Patterns*. This repository currently covers Chapters 1 and 2.
+My Java examples, practice projects, and revision notes for *Head First Design Patterns*. This repository currently covers Chapters 1 through 3.
 
 ## Chapter 1: Strategy Pattern
 
@@ -58,6 +58,28 @@ From the repository root with JDK 17:
 ```sh
 java chapter-02-observer-pattern/book-example/WeatherStation.java
 java chapter-02-observer-pattern/practice-example/NewsletterDemo.java
+```
+
+## Chapter 3: Decorator Pattern
+
+**Same type, extra behavior.** Wrap an object to add features without changing its class.
+
+Start with the [chapter notes](./chapter-03-decorator-pattern/NOTES.md) for the Open-Closed Principle and a visual walkthrough of the coffee layers.
+
+| Study order | Example | What it shows |
+| --- | --- | --- |
+| 1 | [Starbuzz Coffee](./chapter-03-decorator-pattern/book-example/StarbuzzCoffee.java) | Coffee toppings add their prices one layer at a time. |
+| 2 | [Notification sender](./chapter-03-decorator-pattern/practice-example/Main.java) | SMS and Slack wrap email to add delivery channels. |
+| 3 | [Lowercase input stream](./chapter-03-decorator-pattern/book-example/LowerCaseInputStream.java) | A Java I/O wrapper turns uppercase ASCII into lowercase. |
+
+### Run Chapter 3
+
+From the repository root with JDK 17:
+
+```sh
+java chapter-03-decorator-pattern/book-example/StarbuzzCoffee.java
+java chapter-03-decorator-pattern/practice-example/Main.java
+java chapter-03-decorator-pattern/book-example/LowerCaseInputStream.java
 ```
 
 ---
